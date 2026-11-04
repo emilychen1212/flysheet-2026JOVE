@@ -183,9 +183,12 @@
   }
 
   // 訂購主題：依產品分組，每張卡片連到 JoVE 對應頁面；主題多時每個產品折疊成下拉選單
-  function renderTopics(s) {
-    var box = $("#topics");
-    var topics = resolveTopics(s.topics);
+  //   opt：{ box, topics（已解析的主題陣列）}，給「全庫試用」區塊共用
+  function renderTopics(s, opt) {
+    opt = opt || {};
+    var box = opt.box || $("#topics");
+    var topics = opt.topics || resolveTopics(s.topics);
+    if (opt.box) s = { topicsCollapsed: opt.collapsed };
     var groups = [], byProduct = {};
     topics.forEach(function (t) {
       if (!byProduct[t.product]) { byProduct[t.product] = []; groups.push(t.product); }
@@ -259,6 +262,20 @@
     }
 
     renderTopics(s);
+
+    // 全庫試用：列出「試用中、但未訂購」的主題（例如馬偕）
+    if (s.trial && $("#trial")) {
+      var owned = {};
+      resolveTopics(s.topics).forEach(function (t) { owned[t.url] = true; });
+      var trialTopics = resolveTopics(s.trial.topics || ["module:Research", "module:Education"])
+        .filter(function (t) { return !owned[t.url]; });
+      if (trialTopics.length) {
+        $("#trial-label").textContent = s.trial.label || "全庫試用中";
+        $("#trial-text").textContent = s.trial.text || "";
+        renderTopics(s, { box: $("#trial-topics"), topics: trialTopics, collapsed: true });
+        $("#trial").hidden = false;
+      }
+    }
 
     // 學生任務
     var tasks = $("#tasks");
