@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261104a">
+  <link rel="stylesheet" href="css/style.css?v=20261104b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -139,6 +139,8 @@
             </h1>
             <p class="hero-tagline" data-bind="tagline"></p>
             <p class="period-chip"><span aria-hidden="true">📅</span> 活動期間 <span data-bind="period"></span></p>
+            <!-- 全庫試用徽章：只在 schools.js 設定 trial 的學校顯示，點了跳到試用主題 -->
+            <a class="trial-badge" id="trial-badge" href="#trial" hidden></a>
             <!-- 電腦版快速跳轉（手機版用底部固定按鈕） -->
             <div class="hero-actions">
               <a href="#student" class="btn btn-primary">學生挑戰 ↓</a>
@@ -252,10 +254,10 @@
 
   <noscript><p class="container">請開啟瀏覽器的 JavaScript 以瀏覽活動內容。</p></noscript>
 
-  <script src="data/config.js?v=20261104a"></script>
-  <script src="data/topics.js?v=20261104a"></script>
-  <script src="data/schools.js?v=20261104a"></script>
-  <script src="js/app.js?v=20261104a"></script>
-  <script src="js/analytics.js?v=20261104a"></script>
+  <script src="data/config.js?v=20261104b"></script>
+  <script src="data/topics.js?v=20261104b"></script>
+  <script src="data/schools.js?v=20261104b"></script>
+  <script src="js/app.js?v=20261104b"></script>
+  <script src="js/analytics.js?v=20261104b"></script>
 </body>
 </html>

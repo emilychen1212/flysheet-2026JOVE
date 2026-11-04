@@ -22,7 +22,7 @@
  *   bonus         true → 在學生挑戰與老師挑戰之間顯示「加碼挑戰」（JoVE Quiz）區塊（選填）
  *   bonusLinks    加碼挑戰的多個題目按鈕 [{ label, url }]（選填，取代單一「我要參加」按鈕）
  *   bonusGuide    加碼挑戰的作答指引按鈕 { label, url }（選填，url 空白顯示「即將開放」）
- *   trial         全庫試用 { label, text, topics }：在已訂購主題下方列出「試用中、未訂購」的主題（選填；
+ *   trial         全庫試用 { label, period, text, topics }（period 會顯示在頁首彈跳徽章）：在已訂購主題下方列出「試用中、未訂購」的主題（選填；
  *                 topics 預設 ["module:Research","module:Education"]，會自動排除已訂購的主題）
  *   heroNote      頁首按鈕下方的提醒＋按鈕 { text, button, url }（選填）
  *   manualUrl     該校專屬 JoVE 使用手冊連結（選填，空白用 config.js 的共用手冊）
@@ -42,6 +42,7 @@ const SCHOOLS = {
     // 全庫試用中：自動列出 Research＋Education 中「未訂購」的主題
     trial: {
       label: "全庫試用中",
+      period: "即日起～12/2",
       text: "本校目前正在試用 JoVE 全庫內容，試用期間以下主題也可以觀看並用來完成挑戰任務。"
     },
     gifts: [

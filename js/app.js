@@ -274,6 +274,12 @@
         $("#trial-text").textContent = s.trial.text || "";
         renderTopics(s, { box: $("#trial-topics"), topics: trialTopics, collapsed: true });
         $("#trial").hidden = false;
+        var badge = $("#trial-badge");
+        if (badge) {
+          badge.textContent = "🎉 " + ($("#trial-label").textContent) + (s.trial.period ? "｜" + s.trial.period : "");
+          badge.hidden = false;
+        }
+        if (s.trial.period) $("#trial-label").textContent += "｜" + s.trial.period;
       }
     }
 

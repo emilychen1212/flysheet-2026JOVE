@@ -210,6 +210,25 @@ section[id], #bonus { scroll-margin-top: 84px; }
   color: var(--brand); font-weight: 700;
 }
 .topic-groups.is-collapsed { gap: 10px; }
+/* 頁首「全庫試用中」徽章：原地輕輕彈跳 */
+.trial-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0;
+  padding: 7px 16px; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(135deg, #ff7a59, #ffb347); color: #fff;
+  font-size: 15px; font-weight: 900; letter-spacing: .02em;
+  box-shadow: 0 6px 16px rgba(255, 122, 89, .35);
+  animation: trial-bounce 1.6s ease-in-out infinite;
+}
+.trial-badge[hidden] { display: none; }
+.trial-badge:hover { filter: brightness(1.05); }
+@keyframes trial-bounce {
+  0%, 60%, 100% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(-6px) scale(1.04); }
+  40% { transform: translateY(0) scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) { .trial-badge { animation: none; } }
+.hero-main .trial-badge + .hero-actions { margin-top: 14px; }
+
 /* 全庫試用區塊 */
 .trial-block { margin-top: 22px; padding: 16px; border-radius: 14px; background: #f3f8ff; border: 1.5px dashed #9cc3ea; }
 .trial-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
