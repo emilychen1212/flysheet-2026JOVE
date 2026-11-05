@@ -160,6 +160,7 @@ const SCHOOLS = {
 
   nthu: {
     name: "國立清華大學",
+    displayName: "國立清華大學圖書館",   // 頁首、標題顯示用；表單仍帶「國立清華大學」
     hostName: "圖書館",
     logo: "assets/img/logo-nthu-library.png",
     active: true,

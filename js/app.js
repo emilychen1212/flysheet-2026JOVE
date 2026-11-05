@@ -232,8 +232,10 @@
     document.body.classList.add("is-school");
     document.body.dataset.page = "school";
     document.body.dataset.school = key;
-    document.title = s.name + " × 飛資得｜" + CONFIG.campaignName;
-    $("#topbar-title").textContent = s.name + " × " + CONFIG.organizer;
+    // displayName：頁面上顯示的名稱（例如「國立清華大學圖書館」）；表單仍帶 name
+    var shown = s.displayName || s.name;
+    document.title = shown + " × 飛資得｜" + CONFIG.campaignName;
+    $("#topbar-title").textContent = shown + " × " + CONFIG.organizer;
 
     if (s.themeColor && /^#[0-9a-f]{3,8}$/i.test(s.themeColor)) {
       document.documentElement.style.setProperty("--brand", s.themeColor);
@@ -246,13 +248,13 @@
     if (logo && chip) {
       var img = document.createElement("img");
       img.src = logo;
-      img.alt = s.name;
+      img.alt = shown;
       chip.appendChild(img);
       chip.hidden = false;
       if ($("#logo-x")) $("#logo-x").hidden = false;
     }
 
-    bind("schoolName", s.name);
+    bind("schoolName", shown);
     if (s.period) bind("period", periodText(s.period));   // 該校自訂活動期間（例如清大延後開始）
 
     if (s.note) {
