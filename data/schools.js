@@ -161,7 +161,7 @@ const SCHOOLS = {
   nthu: {
     name: "國立清華大學",
     hostName: "圖書館",
-    logo: "assets/img/logo-nthu.png",
+    logo: "assets/img/logo-nthu-library.png",
     active: true,
     period: { start: "2026/11/2（一）", end: "2026/12/18（五）" },   // 清大延後開始
     themeColor: "",
