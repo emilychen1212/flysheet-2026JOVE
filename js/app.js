@@ -314,7 +314,22 @@
     });
 
     setupForm(CONFIG.studentForm, s.name, $("#embed-student"), $("#btn-student"), "學生挑戰填答表單");
-    if (!$("#btn-student").classList.contains("is-disabled")) $("#btn-student").classList.add("btn-glow");
+    if (!$("#btn-student").classList.contains("is-disabled")) $("#btn-student").classList.add("btn-glow", "btn-hot");
+
+    // 手機底部「學生填答」：直接捲到「馬上填答」按鈕（置中，不被底部列擋住），抵達後彈跳提示
+    var sticky = $("#sticky-student");
+    if (sticky) sticky.addEventListener("click", function (e) {
+      var target = $("#btn-student");
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("is-arrived");
+      setTimeout(function () {
+        void target.offsetWidth;   // 重新觸發動畫
+        target.classList.add("is-arrived");
+      }, 600);
+      setTimeout(function () { target.classList.remove("is-arrived"); }, 2600);
+    });
     setupForm(CONFIG.teacherForm, s.name, $("#embed-teacher"), $("#btn-teacher"), "老師服務申請表單");
 
     // 老師挑戰：服務流程步驟
