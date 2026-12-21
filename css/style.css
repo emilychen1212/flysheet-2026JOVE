@@ -588,3 +588,14 @@ ul.form-hint { list-style: none; display: grid; gap: 4px; }
   .info > div:nth-last-child(-n+2) { border-bottom: 0; }
   .card p { max-width: 75ch; }
 }
+
+/* ===== 活動結束（config.ended.on） ===== */
+.ended-note {
+  display: grid; gap: 4px; width: fit-content; max-width: 100%; margin: 18px 0 0; padding: 14px 20px;
+  border-radius: 12px; background: var(--brand); color: #fff; text-align: left;
+}
+.ended-note strong { font-size: 20px; font-weight: 900; }
+.ended-note span { font-size: 15px; }
+.hero.has-banner .ended-note { margin-left: auto; margin-right: auto; }
+@media (min-width: 1024px) { .hero-school.has-banner .ended-note { margin-left: 0; } }
+.is-school.is-ended .footer { padding-bottom: 28px; }

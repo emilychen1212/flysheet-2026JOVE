@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>JoVE 挑戰 2026｜飛資得醫學資訊</title>
-  <meta name="description" content="用影片解鎖實驗室！完成 JoVE 任務參加抽獎，老師申請備課服務拿好禮。請透過貴校圖書館公告的連結參加。">
+  <meta name="description" content="JoVE 挑戰 2026 活動已結束，感謝大家的熱情參與！將於 12/25（五）抽獎並公布得獎名單。">
   <meta name="theme-color" content="#0b3d5c">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -13,8 +13,8 @@
   <!-- Open Graph（LINE / Facebook 分享預覽）：LINE 不執行 JS，所有學校連結共用這組 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="飛資得醫學資訊">
-  <meta property="og:title" content="JoVE 挑戰 2026｜完成任務，挑戰好禮">
-  <meta property="og:description" content="用影片解鎖實驗室！學生完成任務參加抽獎，老師申請備課服務拿好禮。">
+  <meta property="og:title" content="JoVE 挑戰 2026｜活動已結束">
+  <meta property="og:description" content="感謝大家的熱情參與！將於 12/25（五）抽獎並公布得獎名單。">
   <meta property="og:url" content="https://emilychen1212.github.io/flysheet-2026JOVE/">
   <meta property="og:image" content="https://emilychen1212.github.io/flysheet-2026JOVE/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261123a">
+  <link rel="stylesheet" href="css/style.css?v=20261221a">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -60,6 +60,7 @@
           <h1 class="hero-title" data-bind="campaignName"></h1>
           <p class="hero-tagline" data-bind="tagline"></p>
           <p class="period-chip"><span aria-hidden="true">📅</span> 活動期間 <span data-bind="period"></span></p>
+          <div class="ended-note" data-ended hidden></div>
         </div>
       </section>
 
@@ -110,7 +111,7 @@
       <section class="section" id="school-entry">
         <div class="container">
           <h2 class="section-title"><span class="kicker">ENTRY</span>學校入口</h2>
-          <p class="entry-hint" id="entry-hint">請透過貴校圖書館公告的專屬連結參加活動。</p>
+          <p class="entry-hint" id="entry-hint" data-ended-text="本次活動已結束，謝謝大家的參與。">請透過貴校圖書館公告的專屬連結參加活動。</p>
           <div class="school-list" id="school-list" hidden></div>
         </div>
       </section>
@@ -139,10 +140,11 @@
             </h1>
             <p class="hero-tagline" data-bind="tagline"></p>
             <p class="period-chip"><span aria-hidden="true">📅</span> 活動期間 <span data-bind="period"></span></p>
+          <div class="ended-note" data-ended hidden></div>
             <!-- 全庫試用徽章：只在 schools.js 設定 trial 的學校顯示，點了跳到試用主題 -->
             <a class="trial-badge" id="trial-badge" href="#trial" hidden></a>
             <!-- 電腦版快速跳轉（手機版用底部固定按鈕） -->
-            <div class="hero-actions">
+            <div class="hero-actions" data-hide-ended>
               <a href="#student" class="btn btn-primary">學生挑戰 ↓</a>
               <a href="#teacher" class="btn btn-secondary">老師挑戰 ↓</a>
             </div>
@@ -184,8 +186,8 @@
             <h2 class="section-title"><span class="kicker">STUDENT MISSION</span>學生挑戰</h2>
             <div class="title-links" id="student-resources" hidden></div>
           </div>
-          <p class="section-desc">身為學生，JoVE 可以怎麼幫你學習？跟著三個任務親身體驗一次，最後填答回報即可參加抽獎。</p>
-          <ul class="form-hint" id="student-hints"></ul>
+          <p class="section-desc" data-ended-text="學生挑戰已截止填答，以下為本次活動的任務內容。">身為學生，JoVE 可以怎麼幫你學習？跟著三個任務親身體驗一次，最後填答回報即可參加抽獎。</p>
+          <ul class="form-hint" id="student-hints" data-hide-ended></ul>
           <ol class="tasks" id="tasks"></ol>
           <div class="form-embed" id="embed-student" hidden></div>
           <div class="cta-wrap" id="student-cta">
@@ -199,9 +201,9 @@
         <div class="container">
           <div class="title-row">
             <h2 class="section-title"><span class="kicker">BONUS MISSION</span><span id="bonus-title">加碼挑戰</span></h2>
-            <div class="title-links" id="bonus-guide" hidden></div>
+            <div class="title-links" id="bonus-guide" data-hide-ended hidden></div>
           </div>
-          <p class="section-desc" id="bonus-text"></p>
+          <p class="section-desc" id="bonus-text" data-ended-text="加碼挑戰已截止。"></p>
           <div class="bonus-actions" id="bonus-actions">
             <a class="btn bonus-btn" id="btn-bonus" target="_blank" rel="noopener">我要參加</a>
           </div>
@@ -210,7 +212,7 @@
 
       <section class="section" id="teacher">
         <div class="container">
-          <h2 class="section-title"><span class="kicker">TEACHER MISSION</span>老師挑戰<span class="quota-tag"><span aria-hidden="true">⏳</span> <span data-bind="teacherQuota"></span></span></h2>
+          <h2 class="section-title"><span class="kicker">TEACHER MISSION</span>老師挑戰<span class="quota-tag" data-hide-ended><span aria-hidden="true">⏳</span> <span data-bind="teacherQuota"></span></span></h2>
           <h3 class="flow-title">申請後的服務流程</h3>
           <ol class="flow" id="teacher-steps"></ol>
           <div class="form-embed" id="embed-teacher" hidden></div>
@@ -238,7 +240,7 @@
       </section>
 
       <!-- 手機底部快捷按鈕 -->
-      <nav class="sticky-cta" aria-label="快速前往">
+      <nav class="sticky-cta" data-hide-ended aria-label="快速前往">
         <a href="#student-cta" class="btn btn-primary" id="sticky-student" data-track="sticky_student">學生填答</a>
         <a href="#teacher" class="btn btn-secondary">老師申請</a>
       </nav>
@@ -254,10 +256,10 @@
 
   <noscript><p class="container">請開啟瀏覽器的 JavaScript 以瀏覽活動內容。</p></noscript>
 
-  <script src="data/config.js?v=20261123a"></script>
-  <script src="data/topics.js?v=20261123a"></script>
-  <script src="data/schools.js?v=20261123a"></script>
-  <script src="js/app.js?v=20261123a"></script>
-  <script src="js/analytics.js?v=20261123a"></script>
+  <script src="data/config.js?v=20261221a"></script>
+  <script src="data/topics.js?v=20261221a"></script>
+  <script src="data/schools.js?v=20261221a"></script>
+  <script src="js/app.js?v=20261221a"></script>
+  <script src="js/analytics.js?v=20261221a"></script>
 </body>
 </html>

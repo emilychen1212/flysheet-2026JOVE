@@ -39,12 +39,6 @@ const SCHOOLS = {
     themeColor: "",
     bannerImage: "",
     topics: ["journal-bioengineering", "core-molecular-biology", "se-basic-biology"],
-    // 全庫試用中：自動列出 Research＋Education 中「未訂購」的主題
-    trial: {
-      label: "全庫試用中",
-      period: "即日起～12/2",
-      text: "本校目前正在試用 JoVE 全庫內容，試用期間以下主題也可以觀看並用來完成挑戰任務。"
-    },
     gifts: [
       { tier: "首獎", item: "Apple 禮品卡 $500", qty: 1 },
       { tier: "貳獎", item: "全家禮品卡 $100", qty: 10 },

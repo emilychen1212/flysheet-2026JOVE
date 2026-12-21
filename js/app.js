@@ -37,6 +37,38 @@
     return "2026 年 11 月初起（日期確認中）";
   }
 
+  function isEnded() { return !!(CONFIG.ended && CONFIG.ended.on); }
+
+  function closeButton(btn) {
+    btn.removeAttribute("href");
+    btn.removeAttribute("target");
+    btn.classList.remove("btn-glow", "btn-hot");
+    btn.classList.add("is-disabled");
+    btn.setAttribute("aria-disabled", "true");
+    btn.textContent = CONFIG.ended.label;
+  }
+
+  // 活動結束（config.ended.on）：頁首顯示結束公告，關閉所有填答／申請／加碼挑戰入口
+  function applyEnded() {
+    if (!isEnded()) return;
+    document.body.classList.add("is-ended");
+    document.querySelectorAll("[data-ended]").forEach(function (n) {
+      n.textContent = "";
+      n.appendChild(el("strong", null, CONFIG.ended.label));
+      n.appendChild(el("span", null, CONFIG.ended.text));
+      n.hidden = false;
+    });
+    document.querySelectorAll("[data-hide-ended]").forEach(function (n) { n.hidden = true; });
+    document.querySelectorAll("[data-ended-text]").forEach(function (n) { n.textContent = n.dataset.endedText; });
+    closeButton($("#btn-student"));
+    closeButton($("#btn-teacher"));
+    var acts = $("#bonus-actions");
+    acts.textContent = "";
+    var b = el("a", "btn bonus-btn");
+    closeButton(b);
+    acts.appendChild(b);
+  }
+
   function bind(key, value) {
     document.querySelectorAll('[data-bind="' + key + '"]').forEach(function (n) {
       n.textContent = value;
@@ -98,6 +130,7 @@
 
   // LINE 內建瀏覽器無法登入 Google，提示改用外部瀏覽器
   function setupLineNotice() {
+    if (isEnded()) return;   // 活動結束後不需填表
     if (!/\bLine\//i.test(navigator.userAgent)) return;
     var params = new URLSearchParams(location.search);
     params.set("openExternalBrowser", "1");
@@ -381,7 +414,7 @@
     }
 
     // 頁首提醒：學校自訂 heroNote（例如陽交大）優先，否則用共用預設（建立帳號教學影片）
-    var note = s.heroNote || CONFIG.defaultHeroNote;
+    var note = isEnded() ? null : (s.heroNote || CONFIG.defaultHeroNote);
     var hiddenResource = s.heroNote ? null : (note && note.hides);
     if (note && $("#hero-note")) {
       $("#hero-note-text").textContent = note.text || "";
@@ -496,5 +529,6 @@
   }
 
   init();
+  applyEnded();
   setupReveal();
 })();
