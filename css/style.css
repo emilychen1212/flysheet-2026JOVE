@@ -12,7 +12,7 @@
   --bg-alt: #f4f7fa;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(11, 61, 92, .08);
-  --font: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+  --font: "Huninn", "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
 }
 
 * { box-sizing: border-box; }
