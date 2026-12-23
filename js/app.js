@@ -88,7 +88,9 @@
       th.scope = "row";
       th.appendChild(el("span", "gift-tier", g.tier));
       tr.appendChild(th);
-      tr.appendChild(el("td", "winner-item", g.item));
+      var item = el("td", "winner-item", g.item + " ");
+      if (CONFIG.winners.perWinner) item.appendChild(el("span", "winner-each", CONFIG.winners.perWinner));
+      tr.appendChild(item);
       var td = el("td");
       var ul = el("ul", "winner-list");
       people.forEach(function (p) {
@@ -102,6 +104,11 @@
       body.appendChild(tr);
     });
     if (!body.children.length) return;
+    var unfilled = (s.gifts || []).some(function (g) { return !g.teacher && (list[g.tier] || []).length < g.qty; });
+    if (unfilled && CONFIG.winners.unfilledNote) {
+      $("#winners-note").textContent = CONFIG.winners.unfilledNote;
+      $("#winners-note").hidden = false;
+    }
     $("#winners").hidden = false;
     bind("drawMethod", CONFIG.winners.drawMethod);
     bind("announcement", CONFIG.winners.announcement);

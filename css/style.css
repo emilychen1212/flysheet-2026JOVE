@@ -639,3 +639,5 @@ a.ended-note:focus-visible { outline: 3px solid var(--brand); outline-offset: 3p
   .winners-table tbody tr > * { padding: 0; border: 0 !important; }
   .winner-item { margin: 8px 0; }
 }
+.winner-each { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e3f6f4; color: #0b7a73; font-size: 13px; line-height: 22px; white-space: nowrap; }
+.winners-note { margin-top: 14px; font-size: 15px; color: var(--ink); }
