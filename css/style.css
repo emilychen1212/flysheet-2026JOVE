@@ -599,3 +599,43 @@ ul.form-hint { list-style: none; display: grid; gap: 4px; }
 .hero.has-banner .ended-note { margin-left: auto; margin-right: auto; }
 @media (min-width: 1024px) { .hero-school.has-banner .ended-note { margin-left: 0; } }
 .is-school.is-ended .footer { padding-bottom: 28px; }
+
+/* ===== 得獎名單 ===== */
+.ended-note { text-decoration: none; }
+.ended-note.is-winners {
+  background: linear-gradient(135deg, #ffa22e, #ffd24d); color: #4a2600;
+  box-shadow: 0 8px 22px rgba(255, 162, 46, .45); animation: trial-bounce 1.6s ease-in-out infinite;
+}
+.ended-note.is-winners strong { font-size: 26px; line-height: 1.35; }
+.ended-note.is-winners span { font-weight: 700; }
+a.ended-note[href]:hover { filter: brightness(1.04); }
+a.ended-note:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ended-note.is-winners { animation: none; } }
+
+.section-winners { background: #fffaf0; }
+.winners-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.winners-table th, .winners-table td { padding: 14px 16px; text-align: left; vertical-align: top; }
+.winners-table thead th { background: #ffe3a8; color: #4a2600; font-size: 14px; }
+.winners-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.winners-table .gift-tier { white-space: nowrap; }
+.winner-item { font-weight: 700; }
+.winner-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.winner-list li { padding: 4px 12px; border-radius: 999px; background: #fff4da; font-weight: 700; white-space: nowrap; }
+.winner-tel { font-weight: 500; color: var(--muted); font-size: 14px; }
+.winner-bonus { margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #8a5300; color: #fff; font-size: 12px; }
+.claim { margin-top: 20px; padding: 18px 20px; border-radius: var(--radius); background: #fff; border: 2px solid var(--highlight); }
+.claim h3 { font-size: 18px; margin-bottom: 6px; }
+.claim ul { margin: 8px 0; padding-left: 1.4em; }
+.claim-date { color: #b34700; }
+@media (min-width: 720px) {
+  .winners-table th:first-child { width: 120px; }
+  .winners-table th:nth-child(2) { width: 32%; }
+}
+@media (max-width: 719px) {
+  .winners-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .winners-table, .winners-table tbody, .winners-table tr, .winners-table tbody th, .winners-table td { display: block; }
+  .winners-table tbody tr { padding: 14px 16px; }
+  .winners-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .winners-table tbody tr > * { padding: 0; border: 0 !important; }
+  .winner-item { margin: 8px 0; }
+}

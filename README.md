@@ -180,6 +180,11 @@ git push
 GA4 後台需建立「自訂維度」（管理 → 資料顯示 → 自訂定義），報表才能依這些參數篩選：
 `school`、`topic`、`button`、`section`、`product`、`percent`、`page_type`（範圍皆選「事件」）。
 
+### 活動結束與得獎名單
+
+- `data/config.js` 的 `ended.on: true`：全部頁面顯示活動已結束，關閉填答／申請／加碼挑戰按鈕。
+- `data/winners.js`：各校得獎名單；有名單的學校頁首改顯示「中獎名單出爐」。此檔公開，只能放遮罩後的姓名與電話末三碼。
+
 ## 八、內部總覽頁（/forflysheet/）
 
 網址：`https://emilychen1212.github.io/flysheet-2026JOVE/forflysheet/`

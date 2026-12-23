@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>JoVE 挑戰 2026｜飛資得醫學資訊</title>
-  <meta name="description" content="JoVE 挑戰 2026 活動已結束，感謝大家的熱情參與！將於 12/25（五）抽獎並公布得獎名單。">
+  <meta name="description" content="JoVE 挑戰 2026 活動已結束，感謝大家的熱情參與！得獎者請於 2027/1/8 前查收信箱並回信提供收件資訊。">
   <meta name="theme-color" content="#0b3d5c">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -13,8 +13,8 @@
   <!-- Open Graph（LINE / Facebook 分享預覽）：LINE 不執行 JS，所有學校連結共用這組 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="飛資得醫學資訊">
-  <meta property="og:title" content="JoVE 挑戰 2026｜活動已結束">
-  <meta property="og:description" content="感謝大家的熱情參與！將於 12/25（五）抽獎並公布得獎名單。">
+  <meta property="og:title" content="JoVE 挑戰 2026｜中獎名單出爐！">
+  <meta property="og:description" content="感謝大家的熱情參與！得獎者請於 2027/1/8 前查收信箱並回信提供收件資訊。">
   <meta property="og:url" content="https://emilychen1212.github.io/flysheet-2026JOVE/">
   <meta property="og:image" content="https://emilychen1212.github.io/flysheet-2026JOVE/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221a">
+  <link rel="stylesheet" href="css/style.css?v=20261223a">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -60,7 +60,7 @@
           <h1 class="hero-title" data-bind="campaignName"></h1>
           <p class="hero-tagline" data-bind="tagline"></p>
           <p class="period-chip"><span aria-hidden="true">📅</span> 活動期間 <span data-bind="period"></span></p>
-          <div class="ended-note" data-ended hidden></div>
+          <a class="ended-note" data-ended hidden></a>
         </div>
       </section>
 
@@ -111,7 +111,7 @@
       <section class="section" id="school-entry">
         <div class="container">
           <h2 class="section-title"><span class="kicker">ENTRY</span>學校入口</h2>
-          <p class="entry-hint" id="entry-hint" data-ended-text="本次活動已結束，謝謝大家的參與。">請透過貴校圖書館公告的專屬連結參加活動。</p>
+          <p class="entry-hint" id="entry-hint" data-ended-text="本次活動已結束。請由貴校圖書館公告的活動連結，進入學校頁面查看得獎名單。">請透過貴校圖書館公告的專屬連結參加活動。</p>
           <div class="school-list" id="school-list" hidden></div>
         </div>
       </section>
@@ -140,7 +140,7 @@
             </h1>
             <p class="hero-tagline" data-bind="tagline"></p>
             <p class="period-chip"><span aria-hidden="true">📅</span> 活動期間 <span data-bind="period"></span></p>
-          <div class="ended-note" data-ended hidden></div>
+          <a class="ended-note" data-ended hidden></a>
             <!-- 全庫試用徽章：只在 schools.js 設定 trial 的學校顯示，點了跳到試用主題 -->
             <a class="trial-badge" id="trial-badge" href="#trial" hidden></a>
             <!-- 電腦版快速跳轉（手機版用底部固定按鈕） -->
@@ -164,6 +164,28 @@
       <div class="container">
         <div class="note" id="school-note" hidden></div>
       </div>
+
+      <!-- 得獎名單：data/winners.js 有名單的學校才顯示 -->
+      <section class="section section-winners" id="winners" hidden>
+        <div class="container">
+          <h2 class="section-title"><span class="kicker">WINNERS</span>得獎名單</h2>
+          <p class="section-desc">恭喜以下得獎者！為保護個人資料，姓名部分遮蔽，並附電話末三碼供核對。</p>
+          <table class="winners-table">
+            <thead><tr><th scope="col">獎項名稱</th><th scope="col">獎品內容</th><th scope="col">得獎人（電話末三碼）</th></tr></thead>
+            <tbody id="winners-body"></tbody>
+          </table>
+          <div class="claim">
+            <h3>📬 得獎者請查收信箱</h3>
+            <p>我們會將<strong>【得獎通知】</strong>寄到您填答時留的電子信箱。請於 <strong class="claim-date">2027/1/8 前直接回覆該信件</strong>，提供以下收件資訊：</p>
+            <ul>
+              <li>收件人姓名</li>
+              <li>聯絡電話</li>
+              <li>郵寄地址（含郵遞區號）</li>
+            </ul>
+            <p><strong>逾期未回覆，將無法寄送獎品。</strong>沒看到信件時，請先檢查垃圾郵件匣，或來電 <a href="tel:+886226582223">(02)2658-2223</a>。</p>
+          </div>
+        </div>
+      </section>
 
       <section class="section">
         <div class="container">
@@ -256,10 +278,11 @@
 
   <noscript><p class="container">請開啟瀏覽器的 JavaScript 以瀏覽活動內容。</p></noscript>
 
-  <script src="data/config.js?v=20261221a"></script>
-  <script src="data/topics.js?v=20261221a"></script>
-  <script src="data/schools.js?v=20261221a"></script>
-  <script src="js/app.js?v=20261221a"></script>
-  <script src="js/analytics.js?v=20261221a"></script>
+  <script src="data/config.js?v=20261223a"></script>
+  <script src="data/topics.js?v=20261223a"></script>
+  <script src="data/schools.js?v=20261223a"></script>
+  <script src="data/winners.js?v=20261223a"></script>
+  <script src="js/app.js?v=20261223a"></script>
+  <script src="js/analytics.js?v=20261223a"></script>
 </body>
 </html>

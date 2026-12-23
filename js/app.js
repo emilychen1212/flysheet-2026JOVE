@@ -52,10 +52,16 @@
   function applyEnded() {
     if (!isEnded()) return;
     document.body.classList.add("is-ended");
+    // 有得獎名單的學校與首頁顯示「中獎名單出爐」，其他學校顯示「活動已結束」
+    var win = CONFIG.winners;
+    var isSchool = document.body.classList.contains("is-school");
+    var hasList = win && (isSchool ? !$("#winners").hidden : typeof WINNERS !== "undefined");
     document.querySelectorAll("[data-ended]").forEach(function (n) {
       n.textContent = "";
-      n.appendChild(el("strong", null, CONFIG.ended.label));
-      n.appendChild(el("span", null, CONFIG.ended.text));
+      n.appendChild(el("strong", null, hasList ? win.label : CONFIG.ended.label));
+      n.appendChild(el("span", null, !hasList ? CONFIG.ended.text : (isSchool ? win.text : win.homeText)));
+      if (hasList) n.classList.add("is-winners");
+      if (hasList && isSchool) { n.href = "#winners"; n.dataset.track = "jump_winners"; }
       n.hidden = false;
     });
     document.querySelectorAll("[data-hide-ended]").forEach(function (n) { n.hidden = true; });
@@ -67,6 +73,38 @@
     var b = el("a", "btn bonus-btn");
     closeButton(b);
     acts.appendChild(b);
+  }
+
+  // 得獎名單：依 gifts 的獎項順序列出「獎項名稱｜獎品內容｜得獎人」
+  function renderWinners(key, s) {
+    var list = typeof WINNERS !== "undefined" && WINNERS[key];
+    if (!isEnded() || !CONFIG.winners || !list) return;
+    var body = $("#winners-body");
+    (s.gifts || []).forEach(function (g) {
+      var people = list[g.tier];
+      if (!people || !people.length) return;
+      var tr = el("tr");
+      var th = el("th");
+      th.scope = "row";
+      th.appendChild(el("span", "gift-tier", g.tier));
+      tr.appendChild(th);
+      tr.appendChild(el("td", "winner-item", g.item));
+      var td = el("td");
+      var ul = el("ul", "winner-list");
+      people.forEach(function (p) {
+        var li = el("li", null, p.name + " ");
+        li.appendChild(el("span", "winner-tel", "***" + p.tel));
+        if (p.bonus) li.appendChild(el("span", "winner-bonus", "加碼"));
+        ul.appendChild(li);
+      });
+      td.appendChild(ul);
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+    if (!body.children.length) return;
+    $("#winners").hidden = false;
+    bind("drawMethod", CONFIG.winners.drawMethod);
+    bind("announcement", CONFIG.winners.announcement);
   }
 
   function bind(key, value) {
@@ -467,6 +505,7 @@
 
     bind("drawMethod", CONFIG.drawMethod || "確認中");
     bind("announcement", CONFIG.announcement || "公告方式確認中");
+    renderWinners(key, s);
 
     var notices = $("#notices");
     if (notices) {
